@@ -24,12 +24,14 @@ app.get("/health", (req, res) => {
 });
 
 // Import routes
+const authRoutes = require("./routes/authRoutes");
 const customerRoutes = require("./routes/customerRoutes");
 const courierRoutes = require("./routes/courierRoutes");
 const shipmentRoutes = require("./routes/shipmentRoutes");
 const reportRoutes = require("./routes/reportRoutes");
 
 // Use routes
+app.use("/api/auth", authRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/couriers", courierRoutes);
 app.use("/api/shipments", shipmentRoutes);
